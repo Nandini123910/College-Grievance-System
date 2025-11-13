@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Complaint - JIT College</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f6fa;
+      color: #2c3e50;
+    }
+
+    header {
+      background: #2c3e50;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    nav {
+      background: #34495e;
+      overflow: hidden;
+    }
+
+    nav a {
+      float: left;
+      display: block;
+      color: white;
+      text-align: center;
+      padding: 14px 20px;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      background: #1abc9c;
+    }
+
+    nav a.right {
+      float: right;
+    }
+
+    /* AI Support Button Styling */
+    nav a.ai-support {
+      background: #1abc9c;       /* Teal color for AI */
+      color: white !important;
+      border-radius: 5px;
+      margin-left: 10px;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    nav a.ai-support:hover {
+      background: #16a085;       /* Darker teal on hover */
+      text-decoration: none;
+      color: white !important;
+    }
+
+
+    .track-section {
+      padding: 40px;
+      max-width: 700px;
+      margin: 30px auto;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .track-section h2 {
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #bdc3c7;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    button {
+      background: #2c3e50;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #34495e;
+    }
+
+    footer {
+      background: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>JIT College</h1>
+    <p>Grievance Redressal System</p>
+  </header>
+ <nav>
+    <a href="{% url 'index' %}">Home</a>
+    <a href="{% url 'about' %}">About Us</a>
+    <a href="{% url 'grievance' %}">File Complaint</a>
+    <a href="{% url 'status' %}">Track Status</a>
+    <a href="{% url 'contact' %}">Contact</a>
+
+    {% if request.session.user_id %}
+      <a href="{% url 'profile_view' %}">Account</a> 
+      <a href="https://cdn.botpress.cloud/webchat/v3.3/shareable.html?configUrl=https://files.bpcontent.cloud/2025/10/09/18/20251009185506-DSWHKFAM.json" class="ai-support">AI Support</a>
+      <a href="{% url 'logout' %}" class="right">Logout</a>
+    {% else %}
+      <a href="{% url 'register' %}" class="right">Register</a>
+      <a href="{% url 'login' %}" class="right">Login</a>
+    {% endif %}
+
+   
+  </nav>
+
+  <div class="track-section">
+    <h2>Track Your Complaint</h2>
+    <p>Enter your Complaint ID or Roll Number to check the status of your grievance.</p>
+
+    <form action="{% url 'check_status' %}" method="POST">
+      {% csrf_token %}
+      <div class="form-group">
+        <label for="complaintId">Complaint ID / Roll Number</label>
+        <input type="text" id="complaintId" name="complaintId" placeholder="Enter your Complaint ID or Roll Number" required>
+      </div>
+      <button type="submit">Check Status</button>
+    </form>
+  </div>
+
+  {% if complaints %}
+    <h3 style="text-align:center; margin-bottom:20px;">Complaint Status</h3>
+    <div style="display:flex; flex-direction:column; gap:15px; max-width:800px; margin:0 auto;">
+      {% for complaint in complaints %}
+        <div style="
+          border-left:4px solid {% if complaint.status == 'resolved' %}#27ae60{% else %}#e74c3c{% endif %};
+          background: #fff;
+          padding: 20px;
+          border-radius:8px;
+          box-shadow:0 4px 10px rgba(0,0,0,0.1);
+          position:relative;
+        ">
+          <span style="
+            position:absolute; top:20px; right:20px;
+            background:{% if complaint.status == 'resolved' %}#27ae60{% else %}#e74c3c{% endif %};
+            color:white; padding:5px 10px; border-radius:12px; font-size:12px;
+          ">
+            {{ complaint.get_status_display }}
+          </span>
+
+          <p><strong>Complaint ID:</strong> {{ complaint.id }}</p>
+          <p><strong>Student Name:</strong> {{ complaint.student.name }}</p>
+          <p><strong>Roll Number:</strong> {{ complaint.student.rollno }}</p>
+          <p><strong>Category:</strong> {{ complaint.get_category_display }}</p>
+          <p><strong>Details:</strong> {{ complaint.details }}</p>
+          <p><strong>Created At:</strong> {{ complaint.created_at|date:"d M Y, H:i" }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  {% elif error %}
+    <p style="color:#c0392b; text-align:center; margin-top:20px; font-weight:bold;">{{ error }}</p>
+  {% endif %}
+
+  <footer>
+    <p>&copy; 2025 JIT College | All Rights Reserved</p>
+  </footer>
+
+</body>
+</html>

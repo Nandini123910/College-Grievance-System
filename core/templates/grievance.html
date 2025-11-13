@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>File Complaint - JIT College</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f6fa;
+      color: #2c3e50;
+    }
+
+    header {
+      background: #2c3e50;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    nav {
+      background: #34495e;
+      overflow: hidden;
+    }
+
+    nav a {
+      float: left;
+      display: block;
+      color: white;
+      text-align: center;
+      padding: 14px 20px;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      background: #1abc9c;
+    }
+
+    nav a.right {
+      float: right;
+    }
+
+    /* AI Support Button Styling */
+    nav a.ai-support {
+      background: #1abc9c;       /* Teal color for AI */
+      color: white !important;
+      border-radius: 5px;
+      margin-left: 10px;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    nav a.ai-support:hover {
+      background: #16a085;       /* Darker teal on hover */
+      text-decoration: none;
+      color: white !important;
+    }
+    .complaint-section {
+      padding: 40px;
+      max-width: 900px;
+      margin: 30px auto;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .complaint-section h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #bdc3c7;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    textarea {
+      resize: none;
+      height: 120px;
+    }
+
+    button {
+      background: #2c3e50;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #34495e;
+    }
+
+    footer {
+      background: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>JIT college</h1>
+    <p>Grievance Redressal System</p>
+  </header>
+ <nav>
+    <a href="{% url 'index' %}">Home</a>
+    <a href="{% url 'about' %}">About Us</a>
+    <a href="{% url 'grievance' %}">File Complaint</a>
+    <a href="{% url 'status' %}">Track Status</a>
+    <a href="{% url 'contact' %}">Contact</a>
+
+    {% if request.session.user_id %}
+      <a href="{% url 'profile_view' %}">Account</a> 
+      
+      <a href="{% url 'logout' %}" class="right">Logout</a>
+    {% else %}
+      <a href="{% url 'register' %}" class="right">Register</a>
+      <a href="{% url 'login' %}" class="right">Login</a>
+    {% endif %}
+
+   
+  </nav>
+
+  <div class="complaint-section">
+  <h2>File a Complaint</h2>
+<form method="POST" enctype="multipart/form-data">
+  {% csrf_token %}
+
+  {% if msg %}
+    <p style="color:green;">{{ msg }}</p>
+  {% endif %}
+
+  <label>Complaint Category</label>
+  <select name="category" required>
+    <option value="">-- Select Category --</option>
+    <option value="hostel">Hostel</option>
+    <option value="academics">Academics</option>
+    <option value="facilities">Facilities</option>
+    <option value="ragging">Ragging</option>
+    <option value="others">Others</option>
+  </select>
+
+  <label>Complaint Details</label>
+  <textarea name="details" placeholder="Describe your complaint in detail..." required></textarea>
+
+  <label>Upload Supporting Document (Optional)</label>
+  <input type="file" name="document">
+
+  <button type="submit">Submit Complaint</button>
+</form>
+
+  </div>
+
+  <footer>
+    <p>&copy; 2025 JIT College | All Rights Reserved</p>
+  </footer>
+
+</body>
+</html>

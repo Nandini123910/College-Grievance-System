@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - JIT College</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f6fa;
+    }
+
+    header {
+      background: #2c3e50;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    nav {
+      background: #34495e;
+      overflow: hidden;
+    }
+
+    nav a {
+      float: left;
+      display: block;
+      color: white;
+      text-align: center;
+      padding: 14px 20px;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      background: #1abc9c;
+    }
+
+    nav a.right {
+      float: right;
+    }
+
+    .form-section {
+      padding: 40px;
+      max-width: 400px;
+      margin: 30px auto;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .form-section h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #bdc3c7;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    button {
+      background: #2c3e50;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      width: 100%;
+    }
+
+    button:hover {
+      background: #1abc9c;
+    }
+
+    p {
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    a {
+      color: #2c3e50;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    footer {
+      background: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>JIT College</h1>
+    <p>Grievance Redressal System</p>
+  </header>
+
+  <nav>
+    <a href="{% url 'index' %}">Home</a>
+    <a href="{% url 'about' %}">About Us</a>
+    <a href="{% url 'grievance' %}">File Complaint</a>
+    <a href="{% url 'status' %}">Track Status</a>
+    <a href="{% url 'contact' %}">Contact</a>
+    <a href="{% url 'register' %}" class="right">Register</a>
+    <a href="{% url 'login' %}" class="right">Login</a>
+  </nav>
+
+  <div class="form-section">
+    <h2>Login</h2>
+    <form action="" method="POST">
+      {% csrf_token %}
+
+      {% if msg %}
+        <p style="color:#c0392b; text-align:center;">{{ msg }}</p>
+      {% endif %}
+
+      {% if messages %}
+  {% for message in messages %}
+    <p style="color:#c0392b; text-align:center;">{{ message }}</p>
+  {% endfor %}
+{% endif %}
+
+      <div class="form-group">
+        <label for="email">ROLL NUMBER </label>
+        <input type="text" id="text" name="roll" placeholder="Enter your rollno" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+      </div>
+
+      <button type="submit">Login</button>
+
+      <p>Don’t have an account? <a href="{% url 'register' %}">Register Here</a></p>
+    </form>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 JIT College Grievance Redressal System | All Rights Reserved</p>
+  </footer>
+
+</body>
+</html>

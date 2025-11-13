@@ -1,0 +1,156 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Profile | College Grievance System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f6fa;
+    }
+
+    header {
+      background: #2c3e50;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    nav {
+      background: #34495e;
+      overflow: hidden;
+    }
+
+    nav a {
+      float: left;
+      display: block;
+      color: white;
+      text-align: center;
+      padding: 14px 20px;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      background: #1abc9c;
+    }
+
+    nav a.right {
+      float: right;
+    }
+
+    nav a.ai-support {
+      background: #1abc9c;
+      color: white !important;
+      border-radius: 5px;
+      margin-left: 10px;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    nav a.ai-support:hover {
+      background: #16a085;
+      text-decoration: none;
+      color: white !important;
+    }
+
+    .container {
+      padding: 40px 20px;
+      max-width: 600px;
+      margin: 40px auto;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: left;
+    }
+
+    h2 {
+      text-align: center;
+      color: #2c3e50;
+    }
+
+    p {
+      font-size: 16px;
+      margin: 10px 0;
+    }
+
+    a.edit-profile {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #1abc9c;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+
+    a.edit-profile:hover {
+      background: #16a085;
+    }
+
+    footer {
+      background: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      margin-top: 30px;
+    }
+
+    /* Responsive navbar */
+    @media screen and (max-width: 768px) {
+      nav a {
+        float: none;
+        width: 100%;
+        text-align: left;
+      }
+      nav a.right {
+        float: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>College Grievance Redressal System</h1>
+    <p>Raise Your Concerns | Get Support | Stay Heard</p>
+  </header>
+
+  <nav>
+    <a href="{% url 'index' %}">Home</a>
+    <a href="{% url 'about' %}">About Us</a>
+    <a href="{% url 'grievance' %}">File Complaint</a>
+    <a href="{% url 'status' %}">Track Status</a>
+    <a href="{% url 'contact' %}">Contact</a>
+
+    {% if request.session.user_id %}
+      <a href="{% url 'profile_view' %}">Account</a>
+      <a href="{% url 'logout' %}" class="right">Logout</a>
+    {% else %}
+      <a href="{% url 'register' %}" class="right">Register</a>
+      <a href="{% url 'login' %}" class="right">Login</a>
+    {% endif %}
+
+  
+  </nav>
+
+  <div class="container">
+    <h2>Your Profile</h2>
+
+    <p><strong>Name:</strong> {{ user.name }}</p>
+    <p><strong>Roll Number:</strong> {{ user.rollno }}</p>
+    <p><strong>Email:</strong> {{ user.email }}</p>
+
+    <a href="{% url 'update_profile' %}" class="edit-profile">Edit Profile</a>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 College Grievance Redressal System | All Rights Reserved</p>
+  </footer>
+
+</body>
+</html>

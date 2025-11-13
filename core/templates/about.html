@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - JIT College</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f6fa;
+      color: #2c3e50;
+    }
+
+    header {
+      background: #2c3e50;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    nav {
+      background: #34495e;
+      overflow: hidden;
+    }
+
+    nav a {
+      float: left;
+      display: block;
+      color: white;
+      text-align: center;
+      padding: 14px 20px;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      background: #1abc9c;
+    }
+
+    nav a.right {
+      float: right;
+    }
+
+    /* AI Support Button Styling */
+    nav a.ai-support {
+      background: #1abc9c;       /* Teal color for AI */
+      color: white !important;
+      border-radius: 5px;
+      margin-left: 10px;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    nav a.ai-support:hover {
+      background: #16a085;       /* Darker teal on hover */
+      text-decoration: none;
+      color: white !important;
+    }
+
+    .about-section {
+      padding: 40px;
+      background: white;
+      max-width: 900px;
+      margin: 30px auto;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .about-section h2 {
+      text-align: center;
+      color: #2c3e50;
+    }
+
+    .about-section p {
+      line-height: 1.8;
+      text-align: justify;
+      margin-top: 15px;
+    }
+
+    .mission-vision {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: #ecf0f1;
+      padding: 20px;
+      margin: 10px;
+      border-radius: 8px;
+      width: 40%;
+      min-width: 250px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    }
+
+    footer {
+      background: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>JIT College</h1>
+    <p>Institute of Professional Studies</p>
+  </header>
+
+ <nav>
+    <a href="{% url 'index' %}">Home</a>
+    <a href="{% url 'about' %}">About Us</a>
+    <a href="{% url 'grievance' %}">File Complaint</a>
+    <a href="{% url 'status' %}">Track Status</a>
+    <a href="{% url 'contact' %}">Contact</a>
+
+    {% if request.session.user_id %}
+      <a href="{% url 'profile_view' %}">Account</a> 
+      <a href="https://cdn.botpress.cloud/webchat/v3.3/shareable.html?configUrl=https://files.bpcontent.cloud/2025/10/09/18/20251009185506-DSWHKFAM.json" class="ai-support">AI Support</a>
+      <a href="{% url 'logout' %}" class="right">Logout</a>
+    {% else %}
+      <a href="{% url 'register' %}" class="right">Register</a>
+      <a href="{% url 'login' %}" class="right">Login</a>
+    {% endif %}
+
+   
+  </nav>
+  
+  <div class="about-section">
+    <h2>About JIT College</h2>
+    <p>
+      Jawaharlal Institute of Technology (JIT), Vidya Vihar, Borawan, is a premier institution committed to academic excellence, innovation, and holistic student development. Our mission extends beyond providing quality technical education — we strive to create a safe, inclusive, and nurturing environment for every learner.
+ 
+    </p>
+
+    <p>
+     As part of our dedication to continuous improvement, we have established the Grievance Redressal System to empower students, faculty, and staff with a transparent and accessible platform to voice their concerns related to academics, administration, or campus facilities. We ensure timely and fair resolution of all grievances, upholding the values of justice, equality, and mutual respect across the institution.
+
+    </p>
+
+    <div class="mission-vision">
+      <div class="card">
+        <h3>Our Mission</h3>
+        <p>
+          To provide a dynamic and inclusive learning environment that fosters academic excellence, innovation, and ethical values, while ensuring a transparent and effective grievance redressal process that promotes student satisfaction and institutional integrity.
+
+
+        </p>
+      </div>
+      <div class="card">
+        <h3>Our Vision</h3>
+        <p>
+          To be recognized as a center of excellence in technical education that values student welfare, nurtures creativity, empowers individuals, and upholds the principles of justice, fairness, and equality throughout the campus community.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 JIT College | All Rights Reserved</p>
+  </footer>
+
+</body>
+</html>
